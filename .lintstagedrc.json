@@ -1,0 +1,6 @@
+{
+  "*.{js,mjs,cjs,ts,mts,cts}": [
+    "eslint --fix",
+    "jest --passWithNoTests --no-cache --runInBand --findRelatedTests"
+  ]
+}

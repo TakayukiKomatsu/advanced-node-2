@@ -5,8 +5,12 @@
   "main": "index.js",
   "scripts": {
     "lint": "eslint . ",
-    "lint:fix": "npm run lint -- --fix",
-    "test": "jest"
+    "lint:fix": "pnpm run lint --fix",
+    "test": "jest --passWithNoTests --no-cache --runInBand",
+    "test:watch": "pnpm run test --watch",
+    "test:staged": "pnpm run test --findRelatedTests",
+    "test:coverage": "pnpm run test --coverage",
+    "prepare": "husky"
   },
   "license": "MIT",
   "type": "module",
@@ -19,8 +23,10 @@
     "@types/jest": "^30.0.0",
     "eslint": "^10.4.1",
     "globals": "^17.6.0",
+    "husky": "^9.1.7",
     "jest": "^30.4.2",
     "jiti": "^2.7.0",
+    "lint-staged": "^17.0.7",
     "typescript-eslint": "^8.60.1"
   },
   "devEngines": {
@@ -29,5 +35,8 @@
       "version": "^11.5.1",
       "onFail": "download"
     }
+  },
+  "dependencies": {
+    "@jest/globals": "^30.4.1"
   }
 }
