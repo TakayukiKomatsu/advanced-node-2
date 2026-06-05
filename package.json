@@ -17,6 +17,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@eslint/json": "^2.0.0",
+    "@stylistic/eslint-plugin": "^5.10.0",
     "@swc/cli": "^0.8.1",
     "@swc/core": "^1.15.40",
     "@swc/jest": "^0.2.39",
@@ -33,7 +34,7 @@
     "packageManager": {
       "name": "pnpm",
       "version": "^11.5.1",
-      "onFail": "download"
+      "onFail": "warn"
     }
   },
   "dependencies": {
