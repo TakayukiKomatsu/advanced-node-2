@@ -1,16 +1,6 @@
+import { LoadFacebookUserApi } from '@/domain/data/contracts/apis/facebook'
 import { AuthenticationError } from '@/domain/errors'
 import { FacebookAuthentication } from '@/domain/features'
-
-interface LoadFacebookUserApi {
-  load: (params: LoadFacebookUserApi.Params) => Promise<LoadFacebookUserApi.Result>
-}
-
-export namespace LoadFacebookUserApi {
-  export type Params = {
-    token: string
-  }
-  export type Result = AuthenticationError
-}
 
 class LoadFacebookUserApiSpy implements LoadFacebookUserApi {
   token?: string
