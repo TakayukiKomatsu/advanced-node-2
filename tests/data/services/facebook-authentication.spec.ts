@@ -1,6 +1,6 @@
 import { LoadFacebookUserApi } from '@/domain/data/contracts/apis/facebook'
+import { FacebookAuthenticationService } from '@/domain/data/services'
 import { AuthenticationError } from '@/domain/errors'
-import { FacebookAuthentication } from '@/domain/features'
 
 class LoadFacebookUserApiSpy implements LoadFacebookUserApi {
   token?: string
@@ -11,17 +11,6 @@ class LoadFacebookUserApiSpy implements LoadFacebookUserApi {
     this.result = new AuthenticationError()
 
     return new Promise(resolve => resolve(this.result as LoadFacebookUserApi.Result))
-  }
-}
-
-class FacebookAuthenticationService implements FacebookAuthentication {
-  constructor(private readonly loadFacebookUserApi: LoadFacebookUserApi) {
-  }
-
-  async perform(params: FacebookAuthentication.Params): Promise<FacebookAuthentication.Result> {
-    await this.loadFacebookUserApi.load(params)
-
-    return new AuthenticationError()
   }
 }
 
