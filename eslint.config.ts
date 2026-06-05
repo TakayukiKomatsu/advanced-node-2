@@ -28,11 +28,13 @@ export default defineConfig([
   },
   {
     ignores: [
-      "node_modules/**/*",
-      "dist/**/*",
-      "coverage/**/*",
+      "node_modules/**",
+      "dist/**",
+      "coverage/**",
       "e.e",
     ],
+  },
+  {
     files: ["**/*.{js,mjs,cjs,ts,mts,cts}"],
     languageOptions: {
       parser: tseslint.parser,
