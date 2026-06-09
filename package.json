@@ -2,34 +2,32 @@
   "name": "advanced-node",
   "version": "1.0.0",
   "description": "Project done during the Udemy Course: NodeJs Avançado com TDD, Clean Architecture e Typescript",
-  "main": "index.js",
+  "main": "./dist/domain/data/services/index.js",
+  "types": "./dist/domain/data/services/index.d.ts",
   "scripts": {
-    "lint": "eslint . ",
-    "lint:fix": "pnpm run lint --fix",
-    "test": "jest --passWithNoTests --no-cache --runInBand",
-    "test:watch": "pnpm run test --watch",
-    "test:staged": "pnpm run test --findRelatedTests",
-    "test:coverage": "pnpm run test --coverage",
+    "build": "tsc -p tsconfig-build.json && tsc-alias -p tsconfig-build.json --resolve-full-paths --resolve-full-extension .js",
+    "typecheck": "tsc -p tsconfig.json",
+    "format": "biome format --write .",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:staged": "vitest related --run",
+    "test:coverage": "vitest run --coverage",
+    "check": "pnpm lint && pnpm typecheck && pnpm test",
     "prepare": "husky"
   },
   "license": "MIT",
   "type": "module",
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@eslint/json": "^2.0.0",
-    "@stylistic/eslint-plugin": "^5.10.0",
-    "@swc/cli": "^0.8.1",
-    "@swc/core": "^1.15.40",
-    "@swc/jest": "^0.2.39",
-    "@types/jest": "^30.0.0",
-    "eslint": "^10.4.1",
-    "globals": "^17.6.0",
+    "@biomejs/biome": "^2.4.1",
+    "@types/node": "^24.0.0",
+    "@vitest/coverage-v8": "^4.0.0",
     "husky": "^9.1.7",
-    "jest": "^30.4.2",
-    "jest-mock-extended": "^4.0.1",
-    "jiti": "^2.7.0",
     "lint-staged": "^17.0.7",
-    "typescript-eslint": "^8.60.1"
+    "tsc-alias": "^1.8.16",
+    "typescript": "^6.0.0",
+    "vitest": "^4.0.0"
   },
   "devEngines": {
     "packageManager": {
@@ -37,8 +35,5 @@
       "version": "^11.5.1",
       "onFail": "warn"
     }
-  },
-  "dependencies": {
-    "@jest/globals": "^30.4.1"
   }
 }

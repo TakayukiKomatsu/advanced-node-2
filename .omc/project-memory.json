@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastScanned": 1780669572100,
+  "lastScanned": 1780927316793,
   "projectRoot": "/Users/takayuki/dev/COURSES/UDEMY/advanced-node",
   "techStack": {
     "languages": [
@@ -48,7 +48,7 @@
   },
   "conventions": {
     "namingStyle": null,
-    "importStyle": "ES modules",
+    "importStyle": null,
     "testPattern": null,
     "fileOrganization": null
   },
@@ -67,7 +67,7 @@
       "path": "coverage",
       "purpose": null,
       "fileCount": 3,
-      "lastAccessed": 1780669572092,
+      "lastAccessed": 1780927316777,
       "keyFiles": [
         "clover.xml",
         "coverage-final.json",
@@ -77,27 +77,74 @@
     "src": {
       "path": "src",
       "purpose": "Source code",
-      "fileCount": 1,
-      "lastAccessed": 1780669572092,
-      "keyFiles": [
-        "test.spec.ts"
-      ]
+      "fileCount": 0,
+      "lastAccessed": 1780927316778,
+      "keyFiles": []
     },
     "tests": {
       "path": "tests",
       "purpose": "Test files",
       "fileCount": 0,
-      "lastAccessed": 1780669572094,
+      "lastAccessed": 1780927316782,
       "keyFiles": []
     },
     "tests/data": {
       "path": "tests/data",
       "purpose": "Data files",
       "fileCount": 0,
-      "lastAccessed": 1780669572094,
+      "lastAccessed": 1780927316782,
       "keyFiles": []
     }
   },
-  "hotPaths": [],
+  "hotPaths": [
+    {
+      "path": "tests/data/services/facebook-authentication.spec.ts",
+      "accessCount": 3,
+      "lastAccessed": 1780927831257,
+      "type": "file"
+    },
+    {
+      "path": "eslint.config.ts",
+      "accessCount": 2,
+      "lastAccessed": 1780928062191,
+      "type": "file"
+    },
+    {
+      "path": "src/domain/data/services/facebook-authentication.ts",
+      "accessCount": 1,
+      "lastAccessed": 1780927813641,
+      "type": "file"
+    },
+    {
+      "path": "src/domain/data/contracts/repos/user-account.ts",
+      "accessCount": 1,
+      "lastAccessed": 1780927814808,
+      "type": "file"
+    },
+    {
+      "path": "src/domain/features/facebook-authentication.ts",
+      "accessCount": 1,
+      "lastAccessed": 1780928209820,
+      "type": "file"
+    },
+    {
+      "path": "src/domain/data/contracts/apis/facebook.ts",
+      "accessCount": 1,
+      "lastAccessed": 1780928218727,
+      "type": "file"
+    },
+    {
+      "path": "src/domain/models/access-token.ts",
+      "accessCount": 1,
+      "lastAccessed": 1780928218780,
+      "type": "file"
+    },
+    {
+      "path": "src/domain/errors/authentication.ts",
+      "accessCount": 1,
+      "lastAccessed": 1780928219131,
+      "type": "file"
+    }
+  ],
   "userDirectives": []
 }

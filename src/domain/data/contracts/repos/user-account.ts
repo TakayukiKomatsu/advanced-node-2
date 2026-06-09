@@ -7,10 +7,12 @@ export namespace LoadUserAccountRepository {
     email: string
   }
 
-  export type Result = undefined | {
-    id: string
-    name?: string
-  }
+  export type Result =
+    | undefined
+    | {
+        id: string
+        name?: string
+      }
 }
 
 export interface SaveFacebookAccountRepository {

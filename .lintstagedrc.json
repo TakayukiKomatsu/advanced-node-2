@@ -1,6 +1,4 @@
 {
-  "*.{js,mjs,cjs,ts,mts,cts}": [
-    "eslint --fix",
-    "jest --passWithNoTests --no-cache --runInBand --findRelatedTests"
-  ]
+  "*.{js,mjs,cjs,ts,mts,cts,json,jsonc}": "biome check --write --no-errors-on-unmatched",
+  "*.{js,mjs,cjs,ts,mts,cts}": "vitest related --run"
 }

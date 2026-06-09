@@ -1,27 +1,28 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { LoadFacebookUserApi } from '@/domain/data/contracts/apis'
 import { LoadUserAccountRepository, SaveFacebookAccountRepository } from '@/domain/data/contracts/repos'
 import { FacebookAuthenticationService } from '@/domain/data/services'
 import { AuthenticationError } from '@/domain/errors'
 
-import { mock, MockProxy } from 'jest-mock-extended'
-
 describe('FacebookAuthenticationService', () => {
-  let facebookApi: MockProxy<LoadFacebookUserApi>
-  let userAccountRepo: MockProxy<LoadUserAccountRepository & SaveFacebookAccountRepository>
+  let facebookApi: LoadFacebookUserApi
+  let userAccountRepo: LoadUserAccountRepository & SaveFacebookAccountRepository
   let sut: FacebookAuthenticationService
 
   const token = 'any_token'
 
   beforeEach(() => {
-    facebookApi = mock()
-    userAccountRepo = mock()
-
-    userAccountRepo.load.mockResolvedValue(undefined)
-    facebookApi.load.mockResolvedValue({
-      name: 'any_fb_name',
-      email: 'any_fb_email',
-      facebookId: 'any_fb_facebookId',
-    })
+    facebookApi = {
+      load: vi.fn().mockResolvedValue({
+        name: 'any_fb_name',
+        email: 'any_fb_email',
+        facebookId: 'any_fb_facebookId',
+      }),
+    }
+    userAccountRepo = {
+      load: vi.fn().mockResolvedValue(undefined),
+      saveWithFacebook: vi.fn().mockResolvedValue(undefined),
+    }
 
     sut = new FacebookAuthenticationService(facebookApi, userAccountRepo)
   })
@@ -58,7 +59,7 @@ describe('FacebookAuthenticationService', () => {
   })
 
   it('Should call UpdateFacebookAccountRepo when LoadUserAccountRepo returns data', async () => {
-    userAccountRepo.load.mockResolvedValueOnce({
+    vi.mocked(userAccountRepo.load).mockResolvedValueOnce({
       name: 'any_name',
       id: 'any_id',
     })
@@ -75,7 +76,7 @@ describe('FacebookAuthenticationService', () => {
   })
 
   it('Should update account name', async () => {
-    userAccountRepo.load.mockResolvedValueOnce({
+    vi.mocked(userAccountRepo.load).mockResolvedValueOnce({
       name: 'any_fb_name',
       id: 'any_id',
     })
