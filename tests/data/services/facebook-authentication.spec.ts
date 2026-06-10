@@ -43,7 +43,9 @@ describe('FacebookAuthenticationService', () => {
   it('Should call userAccountRepo when LoadUserAccountRepo returns data', async () => {
     await sut.perform({ token })
 
-    expect(userAccountRepo.load).toHaveBeenCalledWith({ email: 'any_fb_email' })
+    expect(userAccountRepo.load).toHaveBeenCalledWith({
+      email: 'any_fb_email',
+    })
     expect(userAccountRepo.load).toHaveBeenCalledTimes(1)
   })
 
