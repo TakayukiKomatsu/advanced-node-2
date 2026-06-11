@@ -4,11 +4,12 @@ import { TokenGenerator } from '@/domain/data/contracts/crypto'
 import { LoadUserAccountRepository, SaveFacebookAccountRepository } from '@/domain/data/contracts/repos'
 import { FacebookAuthenticationService } from '@/domain/data/services'
 import { AuthenticationError } from '@/domain/errors'
-import { FacebookAccount } from '@/domain/models'
+import { AccessToken, FacebookAccount } from '@/domain/models'
 
 vi.mock('@/domain/models/facebook-account', () => ({
   FacebookAccount: vi.fn(),
 }))
+
 describe('FacebookAuthenticationService', () => {
   let facebookApi: LoadFacebookUserApi
   let crypto: TokenGenerator
@@ -34,7 +35,7 @@ describe('FacebookAuthenticationService', () => {
     }
 
     crypto = {
-      generateToken: vi.fn(),
+      generateToken: vi.fn().mockResolvedValue('any_generated_token'),
     }
 
     sut = new FacebookAuthenticationService(facebookApi, userAccountRepo, crypto)
@@ -47,7 +48,9 @@ describe('FacebookAuthenticationService', () => {
     expect(facebookApi.load).toHaveBeenCalledTimes(1)
   })
 
-  it('Should return AuthenticationError when LoadUserAccountRepo returns undefined', async () => {
+  it('Should return AuthenticationError when LoadFacebookUserApi returns undefined', async () => {
+    vi.mocked(facebookApi.load).mockResolvedValueOnce(undefined)
+
     const authResult = await sut.perform({ token })
 
     expect(authResult).toEqual(new AuthenticationError())
@@ -74,8 +77,15 @@ describe('FacebookAuthenticationService', () => {
 
     expect(crypto.generateToken).toHaveBeenCalledWith({
       key: 'any_account_id',
+      expirationInMs: AccessToken.expirationInMs,
     })
 
     expect(crypto.generateToken).toHaveBeenCalledTimes(1)
+  })
+
+  it('Should return an AccessToken on success', async () => {
+    const authResult = await sut.perform({ token })
+
+    expect(authResult).toEqual(new AccessToken('any_generated_token'))
   })
 })

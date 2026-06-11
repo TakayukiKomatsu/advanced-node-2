@@ -5,7 +5,8 @@ export interface TokenGenerator {
 export namespace TokenGenerator {
   export type Params = {
     key: string
+    expirationInMs: number
   }
 
-  export type Result = void
+  export type Result = string
 }

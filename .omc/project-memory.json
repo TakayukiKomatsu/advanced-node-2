@@ -129,20 +129,20 @@
   "hotPaths": [
     {
       "path": "tests/data/services/facebook-authentication.spec.ts",
-      "accessCount": 4,
-      "lastAccessed": 1781103651064,
+      "accessCount": 5,
+      "lastAccessed": 1781186506078,
+      "type": "file"
+    },
+    {
+      "path": "src/domain/data/services/facebook-authentication.ts",
+      "accessCount": 3,
+      "lastAccessed": 1781186489099,
       "type": "file"
     },
     {
       "path": "eslint.config.ts",
       "accessCount": 2,
       "lastAccessed": 1780928062191,
-      "type": "file"
-    },
-    {
-      "path": "src/domain/data/services/facebook-authentication.ts",
-      "accessCount": 2,
-      "lastAccessed": 1781103592268,
       "type": "file"
     },
     {
