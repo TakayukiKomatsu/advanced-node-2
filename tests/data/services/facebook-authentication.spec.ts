@@ -88,4 +88,36 @@ describe('FacebookAuthenticationService', () => {
 
     expect(authResult).toEqual(new AccessToken('any_generated_token'))
   })
+
+  it('Should rethrow if LoadFacebookUserApi throws', async () => {
+    vi.mocked(facebookApi.load).mockRejectedValueOnce(new Error('any_error'))
+
+    const promise = sut.perform({ token })
+
+    expect(promise).rejects.toThrow(new Error('any_error'))
+  })
+
+  it('Should rethrow if LoadUserAccountRepository throws', async () => {
+    vi.mocked(userAccountRepo.load).mockRejectedValueOnce(new Error('any_error'))
+
+    const promise = sut.perform({ token })
+
+    await expect(promise).rejects.toThrow(new Error('any_error'))
+  })
+
+  it('Should rethrow if SaveFacebookAccountRepository throws', async () => {
+    vi.mocked(userAccountRepo.saveWithFacebook).mockRejectedValueOnce(new Error('saveWithFacebook_error'))
+
+    const promise = sut.perform({ token })
+
+    await expect(promise).rejects.toThrow(new Error('saveWithFacebook_error'))
+  })
+
+  it('Should rethrow if Crypto throws', async () => {
+    vi.mocked(crypto.generateToken).mockRejectedValueOnce(new Error('crypto_generateToken_error'))
+
+    const promise = sut.perform({ token })
+
+    await expect(promise).rejects.toThrow(new Error('crypto_generateToken_error'))
+  })
 })
