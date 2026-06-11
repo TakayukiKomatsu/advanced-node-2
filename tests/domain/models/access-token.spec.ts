@@ -10,4 +10,8 @@ describe('AccessToken', () => {
       value: 'any_value',
     })
   })
+
+  it('should expire in 1_800_000 ms', () => {
+    expect(AccessToken.expirationInMs).toEqual(1800000)
+  })
 })
