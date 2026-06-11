@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { LoadFacebookUserApi } from '@/domain/data/contracts/apis'
+import { TokenGenerator } from '@/domain/data/contracts/crypto'
 import { LoadUserAccountRepository, SaveFacebookAccountRepository } from '@/domain/data/contracts/repos'
 import { FacebookAuthenticationService } from '@/domain/data/services'
 import { AuthenticationError } from '@/domain/errors'
@@ -8,9 +9,9 @@ import { FacebookAccount } from '@/domain/models'
 vi.mock('@/domain/models/facebook-account', () => ({
   FacebookAccount: vi.fn(),
 }))
-
 describe('FacebookAuthenticationService', () => {
   let facebookApi: LoadFacebookUserApi
+  let crypto: TokenGenerator
   let userAccountRepo: LoadUserAccountRepository & SaveFacebookAccountRepository
   let sut: FacebookAuthenticationService
 
@@ -24,12 +25,19 @@ describe('FacebookAuthenticationService', () => {
         facebookId: 'any_fb_facebookId',
       }),
     }
+
     userAccountRepo = {
       load: vi.fn().mockResolvedValue(undefined),
-      saveWithFacebook: vi.fn().mockResolvedValue(undefined),
+      saveWithFacebook: vi.fn().mockResolvedValue({
+        id: 'any_account_id',
+      }),
     }
 
-    sut = new FacebookAuthenticationService(facebookApi, userAccountRepo)
+    crypto = {
+      generateToken: vi.fn(),
+    }
+
+    sut = new FacebookAuthenticationService(facebookApi, userAccountRepo, crypto)
   })
 
   it('Should call LoadUserAccountRepo with correct params', async () => {
@@ -59,5 +67,15 @@ describe('FacebookAuthenticationService', () => {
 
     expect(userAccountRepo.saveWithFacebook).toHaveBeenCalledWith(...vi.mocked(FacebookAccount).mock.instances)
     expect(userAccountRepo.saveWithFacebook).toHaveBeenCalledTimes(1)
+  })
+
+  it('Should call TokenGenerator with correct params', async () => {
+    await sut.perform({ token })
+
+    expect(crypto.generateToken).toHaveBeenCalledWith({
+      key: 'any_account_id',
+    })
+
+    expect(crypto.generateToken).toHaveBeenCalledTimes(1)
   })
 })
