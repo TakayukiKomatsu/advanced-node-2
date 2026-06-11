@@ -3,6 +3,11 @@ import { LoadFacebookUserApi } from '@/domain/data/contracts/apis'
 import { LoadUserAccountRepository, SaveFacebookAccountRepository } from '@/domain/data/contracts/repos'
 import { FacebookAuthenticationService } from '@/domain/data/services'
 import { AuthenticationError } from '@/domain/errors'
+import { FacebookAccount } from '@/domain/models'
+
+vi.mock('@/domain/models/facebook-account', () => ({
+  FacebookAccount: vi.fn(),
+}))
 
 describe('FacebookAuthenticationService', () => {
   let facebookApi: LoadFacebookUserApi
@@ -49,48 +54,10 @@ describe('FacebookAuthenticationService', () => {
     expect(userAccountRepo.load).toHaveBeenCalledTimes(1)
   })
 
-  it('Should call userAccountRepo when LoadUserAccountRepo returns undefined', async () => {
+  it('Should call SaveFacebookAccountRepository with FacebookAccount', async () => {
     await sut.perform({ token })
 
-    expect(userAccountRepo.saveWithFacebook).toHaveBeenCalledWith({
-      email: 'any_fb_email',
-      name: 'any_fb_name',
-      facebookId: 'any_fb_facebookId',
-    })
-    expect(userAccountRepo.saveWithFacebook).toHaveBeenCalledTimes(1)
-  })
-
-  it('Should call UpdateFacebookAccountRepo when LoadUserAccountRepo returns data', async () => {
-    vi.mocked(userAccountRepo.load).mockResolvedValueOnce({
-      name: 'any_name',
-      id: 'any_id',
-    })
-
-    await sut.perform({ token })
-
-    expect(userAccountRepo.saveWithFacebook).toHaveBeenCalledWith({
-      id: 'any_id',
-      name: 'any_name',
-      facebookId: 'any_fb_facebookId',
-      email: 'any_fb_email',
-    })
-    expect(userAccountRepo.saveWithFacebook).toHaveBeenCalledTimes(1)
-  })
-
-  it('Should update account name', async () => {
-    vi.mocked(userAccountRepo.load).mockResolvedValueOnce({
-      name: 'any_fb_name',
-      id: 'any_id',
-    })
-
-    await sut.perform({ token })
-
-    expect(userAccountRepo.saveWithFacebook).toHaveBeenCalledWith({
-      id: 'any_id',
-      name: 'any_fb_name',
-      facebookId: 'any_fb_facebookId',
-      email: 'any_fb_email',
-    })
+    expect(userAccountRepo.saveWithFacebook).toHaveBeenCalledWith(...vi.mocked(FacebookAccount).mock.instances)
     expect(userAccountRepo.saveWithFacebook).toHaveBeenCalledTimes(1)
   })
 })
