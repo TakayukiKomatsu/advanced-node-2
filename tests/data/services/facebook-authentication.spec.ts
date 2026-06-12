@@ -16,7 +16,7 @@ describe('FacebookAuthenticationService', () => {
   let userAccountRepo: LoadUserAccountRepository & SaveFacebookAccountRepository
   let sut: FacebookAuthenticationService
 
-  const token = 'any_token'
+  let token: string
 
   beforeAll(() => {
     facebookApi = {
@@ -37,6 +37,8 @@ describe('FacebookAuthenticationService', () => {
     crypto = {
       generateToken: vi.fn().mockResolvedValue('any_generated_token'),
     }
+
+    token = 'any_token'
   })
 
   beforeEach(() => {
@@ -96,7 +98,7 @@ describe('FacebookAuthenticationService', () => {
 
     const promise = sut.perform({ token })
 
-    expect(promise).rejects.toThrow(new Error('any_error'))
+    await expect(promise).rejects.toThrow(new Error('any_error'))
   })
 
   it('Should rethrow if LoadUserAccountRepository throws', async () => {
