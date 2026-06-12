@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastScanned": 1781103472980,
+  "lastScanned": 1781301986783,
   "projectRoot": "/Users/takayuki/dev/COURSES/UDEMY/advanced-node",
   "techStack": {
     "languages": [
@@ -71,7 +71,7 @@
       "path": "coverage",
       "purpose": null,
       "fileCount": 9,
-      "lastAccessed": 1781103472965,
+      "lastAccessed": 1781301986756,
       "keyFiles": [
         "base.css",
         "block-navigation.js",
@@ -84,37 +84,38 @@
       "path": "dist",
       "purpose": "Distribution/build output",
       "fileCount": 0,
-      "lastAccessed": 1781103472965,
+      "lastAccessed": 1781301986757,
       "keyFiles": []
     },
     "src": {
       "path": "src",
       "purpose": "Source code",
       "fileCount": 0,
-      "lastAccessed": 1781103472970,
+      "lastAccessed": 1781301986763,
       "keyFiles": []
     },
     "tests": {
       "path": "tests",
       "purpose": "Test files",
       "fileCount": 0,
-      "lastAccessed": 1781103472971,
+      "lastAccessed": 1781301986770,
       "keyFiles": []
     },
     "coverage/data": {
       "path": "coverage/data",
       "purpose": "Data files",
       "fileCount": 0,
-      "lastAccessed": 1781103472971,
+      "lastAccessed": 1781301986771,
       "keyFiles": []
     },
     "coverage/models": {
       "path": "coverage/models",
       "purpose": "Data models",
-      "fileCount": 2,
-      "lastAccessed": 1781103472971,
+      "fileCount": 3,
+      "lastAccessed": 1781301986774,
       "keyFiles": [
         "access-token.ts.html",
+        "facebook-account.ts.html",
         "index.html"
       ]
     },
@@ -122,7 +123,7 @@
       "path": "tests/data",
       "purpose": "Data files",
       "fileCount": 0,
-      "lastAccessed": 1781103472971,
+      "lastAccessed": 1781301986776,
       "keyFiles": []
     }
   },
@@ -131,6 +132,12 @@
       "path": "tests/data/services/facebook-authentication.spec.ts",
       "accessCount": 5,
       "lastAccessed": 1781186506078,
+      "type": "file"
+    },
+    {
+      "path": "README.md",
+      "accessCount": 4,
+      "lastAccessed": 1781302467423,
       "type": "file"
     },
     {
@@ -149,6 +156,12 @@
       "path": ".claude/settings.json",
       "accessCount": 2,
       "lastAccessed": 1781178341466,
+      "type": "file"
+    },
+    {
+      "path": "package.json",
+      "accessCount": 2,
+      "lastAccessed": 1781302020959,
       "type": "file"
     },
     {
@@ -191,12 +204,6 @@
       "path": "src/domain/models/facebook-account.ts",
       "accessCount": 1,
       "lastAccessed": 1781103592777,
-      "type": "file"
-    },
-    {
-      "path": "package.json",
-      "accessCount": 1,
-      "lastAccessed": 1781103687724,
       "type": "file"
     }
   ],
