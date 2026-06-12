@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { LoadFacebookUserApi } from '@/domain/data/contracts/apis'
 import { TokenGenerator } from '@/domain/data/contracts/crypto'
 import { LoadUserAccountRepository, SaveFacebookAccountRepository } from '@/domain/data/contracts/repos'
@@ -18,7 +18,7 @@ describe('FacebookAuthenticationService', () => {
 
   const token = 'any_token'
 
-  beforeEach(() => {
+  beforeAll(() => {
     facebookApi = {
       load: vi.fn().mockResolvedValue({
         name: 'any_fb_name',
@@ -37,7 +37,9 @@ describe('FacebookAuthenticationService', () => {
     crypto = {
       generateToken: vi.fn().mockResolvedValue('any_generated_token'),
     }
+  })
 
+  beforeEach(() => {
     sut = new FacebookAuthenticationService(facebookApi, userAccountRepo, crypto)
   })
 
