@@ -1,4 +1,4 @@
-import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeAll, beforeEach, describe, expect, it, type Mocked, vi } from 'vitest'
 import { LoadFacebookUserApi } from '@/domain/data/contracts/apis'
 import { TokenGenerator } from '@/domain/data/contracts/crypto'
 import { LoadUserAccountRepository, SaveFacebookAccountRepository } from '@/domain/data/contracts/repos'
@@ -11,9 +11,9 @@ vi.mock('@/domain/models/facebook-account', () => ({
 }))
 
 describe('FacebookAuthenticationService', () => {
-  let facebookApi: LoadFacebookUserApi
-  let crypto: TokenGenerator
-  let userAccountRepo: LoadUserAccountRepository & SaveFacebookAccountRepository
+  let facebookApi: Mocked<LoadFacebookUserApi>
+  let crypto: Mocked<TokenGenerator>
+  let userAccountRepo: Mocked<LoadUserAccountRepository & SaveFacebookAccountRepository>
   let sut: FacebookAuthenticationService
 
   let token: string
@@ -53,7 +53,7 @@ describe('FacebookAuthenticationService', () => {
   })
 
   it('Should return AuthenticationError when LoadFacebookUserApi returns undefined', async () => {
-    vi.mocked(facebookApi.load).mockResolvedValueOnce(undefined)
+    facebookApi.load.mockResolvedValueOnce(undefined)
 
     const authResult = await sut.perform({ token })
 
@@ -72,7 +72,8 @@ describe('FacebookAuthenticationService', () => {
   it('Should call SaveFacebookAccountRepository with FacebookAccount', async () => {
     await sut.perform({ token })
 
-    expect(userAccountRepo.saveWithFacebook).toHaveBeenCalledWith(...vi.mocked(FacebookAccount).mock.instances)
+    const [facebookAccountInstance] = vi.mocked(FacebookAccount).mock.instances
+    expect(userAccountRepo.saveWithFacebook).toHaveBeenCalledWith(facebookAccountInstance)
     expect(userAccountRepo.saveWithFacebook).toHaveBeenCalledTimes(1)
   })
 
@@ -94,7 +95,7 @@ describe('FacebookAuthenticationService', () => {
   })
 
   it('Should rethrow if LoadFacebookUserApi throws', async () => {
-    vi.mocked(facebookApi.load).mockRejectedValueOnce(new Error('any_error'))
+    facebookApi.load.mockRejectedValueOnce(new Error('any_error'))
 
     const promise = sut.perform({ token })
 
@@ -102,7 +103,7 @@ describe('FacebookAuthenticationService', () => {
   })
 
   it('Should rethrow if LoadUserAccountRepository throws', async () => {
-    vi.mocked(userAccountRepo.load).mockRejectedValueOnce(new Error('any_error'))
+    userAccountRepo.load.mockRejectedValueOnce(new Error('any_error'))
 
     const promise = sut.perform({ token })
 
@@ -110,7 +111,7 @@ describe('FacebookAuthenticationService', () => {
   })
 
   it('Should rethrow if SaveFacebookAccountRepository throws', async () => {
-    vi.mocked(userAccountRepo.saveWithFacebook).mockRejectedValueOnce(new Error('saveWithFacebook_error'))
+    userAccountRepo.saveWithFacebook.mockRejectedValueOnce(new Error('saveWithFacebook_error'))
 
     const promise = sut.perform({ token })
 
@@ -118,7 +119,7 @@ describe('FacebookAuthenticationService', () => {
   })
 
   it('Should rethrow if Crypto throws', async () => {
-    vi.mocked(crypto.generateToken).mockRejectedValueOnce(new Error('crypto_generateToken_error'))
+    crypto.generateToken.mockRejectedValueOnce(new Error('crypto_generateToken_error'))
 
     const promise = sut.perform({ token })
 
